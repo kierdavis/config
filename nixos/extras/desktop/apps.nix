@@ -38,6 +38,7 @@ in {
     arduino
     audacity
     autorandr
+    bambu-studio
     (if config.machine.gpu.nvidia then blenderCuda else blender)
     brightnessctl
     calibre
