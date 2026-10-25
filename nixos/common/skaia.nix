@@ -80,6 +80,11 @@
         "x-systemd.mount-timeout=10s"
       ] ++ options;
     };
+    #prospit = { folder, options ? [] }: {
+    #  device = "192.168.178.2:/${folder}";
+    #  fsType = "nfs";
+    #  options = [ "nfsvers=4" "soft" ] ++ options;
+    #};
   in {
     "/net/skaia/torrent-downloads" = f {
       path = "/volumes/csi/csi-vol-d8583d63-3083-4a4f-8707-0420c65c4893/5f9b0a16-dc06-47bc-bb77-8bb34915bcd6";
@@ -115,6 +120,10 @@
     "/net/skaia/scratch" = f {
       path = "/volumes/csi/csi-vol-b1a6d580-681f-4623-b2a7-a4b97f2df235/952ef11a-5836-4909-954e-8afdcf18dbd5";
     };
+
+    # prospit
+    #"/net/skaia/photography-prospit" = prospit { folder = "photography"; };
+    #"/net/skaia/torrents" = prospit { folder = "torrents"; };
   };
 
   # Uncomment (and double-check) for `talosctl upgrade-k8s` ONLY.
