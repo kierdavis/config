@@ -64,6 +64,8 @@ in {
     # quartus
     # renoise
     screenshot
+    scribus
+    seamly2d
     spotify
     terminator
     tor-browser
