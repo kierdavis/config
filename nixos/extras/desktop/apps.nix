@@ -50,6 +50,7 @@ in {
     freecad
     gimp
     google-chrome
+    gphoto2 # for getting photos off of DSLR
     i3blocks
     (i3blocks-scripts.override { withNvidiaSupport = config.machine.gpu.nvidia; })
     i3lock
