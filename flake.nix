@@ -6,7 +6,7 @@
       type = "github";
       owner = "NixOS";
       repo = "nixpkgs";
-      ref = "nixos-26.05";
+      ref = "nixos-26.11";
     };
     nix-index-database = {
       type = "github";
