@@ -48,16 +48,16 @@
       "locked": {
         "lastModified": 1782775781,
         "narHash": "sha256-odjwGlSJPNi787ZACQnDqqz0+pmWXa09MCaSoh1Po7Q=",
-        "ref": "master",
+        "ref": "main",
         "rev": "7767cbd1ffc0b9ea5977c99e552fdd5534122465",
         "revCount": 101,
         "type": "git",
-        "url": "git+ssh://git@git.personal.svc.kube.skaia.cloud/git-server/repos/config-secret"
+        "url": "ssh://git@git.personal.svc.kube.skaia.cloud/git-server/repos/config-secret"
       },
       "original": {
-        "ref": "master",
+        "ref": "main",
         "type": "git",
-        "url": "git+ssh://git@git.personal.svc.kube.skaia.cloud/git-server/repos/config-secret"
+        "url": "ssh://git@git.personal.svc.kube.skaia.cloud/git-server/repos/config-secret"
       }
     }
   },
