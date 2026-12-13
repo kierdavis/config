@@ -39,6 +39,11 @@
         inherit system;
         modules = [ ./nixos/machines/saelli.nix ] ++ commonModules;
       };
+
+      haunt = nixpkgs.lib.nixosSystem {
+        inherit system;
+        modules = [ ./nixos/machines/haunt.nix ] ++ commonModules;
+      };
     };
 
     hydraJobs = builtins.mapAttrs (_: nixosCfg: nixosCfg.config.system.build.toplevel) nixosConfigurations;
