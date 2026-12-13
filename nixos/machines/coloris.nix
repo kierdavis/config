@@ -17,7 +17,6 @@
   # High-level configuration used by nixos/common/*.nix.
   machine = {
     name = "coloris";
-    ipv6-internet = false;
     cpu = {
       cores = 4;
       intel = true;

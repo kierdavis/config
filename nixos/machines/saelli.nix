@@ -18,7 +18,6 @@
   # High-level configuration used by nixos/common/*.nix.
   machine = {
     name = "saelli";
-    ipv6-internet = false;
     cpu = {
       cores = 4;
       intel = true;
