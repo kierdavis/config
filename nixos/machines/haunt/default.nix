@@ -19,32 +19,16 @@
   # Filesystems.
   boot.zfs.extraPools = ["haunt" "haunthdd"];
   boot.zfs.devNodes = "/dev/disk/by-id";
-  fileSystems."/" = {
-    device = "haunt/root";
-    fsType = "zfs";
-    options = ["zfsutil"];
+  fileSystems = let
+    zfs = device: { inherit device; fsType = "zfs"; options = ["zfsutil"]; };
+  in {
+    "/" = zfs "haunt/root";
+    "/nix" = zfs "haunt/nix";
+    "/home" = zfs "haunt/home";
+    "/haunt/torrents/hdd" = zfs "haunthdd/torrents";
+    "/haunt/torrents/ssd" = zfs "haunt/torrents";
+    efi.device = "/dev/disk/by-uuid/B5B9-C357";
   };
-  fileSystems."/nix" = {
-    device = "haunt/nix";
-    fsType = "zfs";
-    options = ["zfsutil"];
-  };
-  fileSystems."/home" = {
-    device = "haunt/home";
-    fsType = "zfs";
-    options = ["zfsutil"];
-  };
-  fileSystems."/haunt/torrents/ssd" = {
-    device = "haunt/torrents";
-    fsType = "zfs";
-    options = ["zfsutil"];
-  };
-  fileSystems."/haunt/torrents/hdd" = {
-    device = "haunthdd/torrents";
-    fsType = "zfs";
-    options = ["zfsutil"];
-  };
-  fileSystems.efi.device = "/dev/disk/by-uuid/B5B9-C357";
 
   # The NixOS release to be compatible with for stateful data such as databases.
   system.stateVersion = "26.11";
