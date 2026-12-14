@@ -24,4 +24,7 @@
   systemd.timers.nix-gc.timerConfig.Persistent = true;
 
   nixpkgs.overlays = [(import ../../pkgs/overlay.nix)];
+
+  users.groups.nixos-config = {};
+  systemd.tmpfiles.rules = ["Z /etc/nixos ~0775 root nixos-config"];
 }

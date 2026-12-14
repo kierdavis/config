@@ -19,6 +19,7 @@
       "audio"           # Permission to use audio devices e.g. /dev/snd/...
       "dialout"         # Permission to use USB serial devices (e.g. /dev/ttyACM0)
       "networkmanager"  # Permission to control NetworkManager
+      "nixos-config"    # Permission to modify /etc/nixos
       "tty"             # Permission to operate any tty
       "wheel"           # Permission to 'sudo' as root
       "video"           # Permission to access video devices (including hardware acceleration of video processing)
