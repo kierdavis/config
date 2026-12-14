@@ -12,6 +12,7 @@
     ../extras/audio/pulse.nix
     ../extras/devel.nix
     ../extras/nix-builder.nix
+    ../extras/skaia.nix
   ];
 
   # High-level configuration used by nixos/common/*.nix.

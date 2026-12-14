@@ -11,7 +11,6 @@
     ./nix.nix
     ./options.nix
     ./services.nix
-    ./skaia.nix
     ./users.nix
   ];
 }

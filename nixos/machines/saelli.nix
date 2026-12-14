@@ -13,6 +13,7 @@
     ../extras/low-power.nix
     ../extras/clickpad.nix
     ../extras/devel.nix
+    ../extras/skaia.nix
   ];
 
   # High-level configuration used by nixos/common/*.nix.
