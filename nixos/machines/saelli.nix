@@ -49,6 +49,9 @@
   swapDevices = [ { device = "/dev/disk/by-uuid/d9939f0d-3e6c-439e-a308-e1b40a254b9f"; } ];
   fileSystems.efi.device = "/dev/disk/by-uuid/5036-1CC7";
 
+  # The NixOS release to be compatible with for stateful data such as databases.
+  system.stateVersion = "18.09";
+
   # Networking.
   networking.wireless.interfaces = [ "wlp3s0" ];
 
