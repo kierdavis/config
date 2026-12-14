@@ -42,7 +42,7 @@
 
       haunt = nixpkgs.lib.nixosSystem {
         inherit system;
-        modules = [ ./nixos/machines/haunt.nix ] ++ commonModules;
+        modules = [ ./nixos/machines/haunt/default.nix ] ++ commonModules;
       };
     };
 
