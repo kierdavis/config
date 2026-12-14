@@ -16,7 +16,7 @@
   };
 
   # Filesystems.
-  boot.zfs.extraPools = ["haunt"];
+  boot.zfs.extraPools = ["haunt" "haunthdd"];
   boot.zfs.devNodes = "/dev/disk/by-id";
   fileSystems."/" = {
     device = "haunt/root";
@@ -30,6 +30,16 @@
   };
   fileSystems."/home" = {
     device = "haunt/home";
+    fsType = "zfs";
+    options = ["zfsutil"];
+  };
+  fileSystems."/haunt/torrents/ssd" = {
+    device = "haunt/torrents";
+    fsType = "zfs";
+    options = ["zfsutil"];
+  };
+  fileSystems."/haunt/torrents/hdd" = {
+    device = "haunthdd/torrents";
     fsType = "zfs";
     options = ["zfsutil"];
   };
