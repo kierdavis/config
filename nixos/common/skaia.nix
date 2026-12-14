@@ -9,6 +9,7 @@
   services.tailscale = {
     enable = true;
     interfaceName = "skaia";
+    port = 41614;
     authKeyFile = "/etc/skaia-headscale-auth-key";
     extraUpFlags = [
       "--accept-dns=false"
@@ -27,6 +28,8 @@
     before = ["skaia.target"];
     serviceConfig.TimeoutStartSec = 20;
   };
+
+  networking.firewall.allowedUDPPorts = [41614];
 
   systemd.services.skaia-dns = {
     wantedBy = ["skaia.target"];
