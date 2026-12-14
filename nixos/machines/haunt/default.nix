@@ -2,8 +2,8 @@
 
 {
   imports = [
-    ../common
-    ../extras/platform/efi.nix
+    ../../common
+    ../../extras/platform/efi.nix
   ];
 
   # High-level configuration used by nixos/common/*.nix.
