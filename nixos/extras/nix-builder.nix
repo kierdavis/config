@@ -10,13 +10,10 @@
     isNormalUser = true;
     name = "nixremotebuild";
     openssh.authorizedKeys.keys = [
-      "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIIeWvusIi7wgwa2K4+ZN3QUsLgXx/JKoX0zLuxTfx/2n hydra"
+      "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIILb8QuL0O0ilQhXI7o0K2eJPE0mtCOa5ZYKUvqvz/zQ root@coloris"
     ];
     useDefaultShell = true;
   };
   # Because https://github.com/NixOS/nix/issues/2789
   nix.settings.extra-trusted-users = [ "nixremotebuild" ];
-
-  # Allows SSH connections to this host from Hydra.
-  services.tailscale.advertiseTags = ["nix-builder"];
 }

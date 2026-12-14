@@ -4,6 +4,7 @@
   imports = [
     ../../common
     ../../extras/platform/efi.nix
+    ../../extras/nix-builder.nix
   ];
 
   # High-level configuration used by nixos/common/*.nix.
