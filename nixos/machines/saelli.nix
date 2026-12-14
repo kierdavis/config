@@ -53,6 +53,8 @@
   # The NixOS release to be compatible with for stateful data such as databases.
   system.stateVersion = "18.09";
 
+  nix.settings.max-jobs = 2;
+
   # Networking.
   networking.wireless.interfaces = [ "wlp3s0" ];
 

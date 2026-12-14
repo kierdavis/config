@@ -51,6 +51,8 @@
   # The NixOS release to be compatible with for stateful data such as databases.
   system.stateVersion = "18.09";
 
+  nix.settings.max-jobs = 2;
+
   # Make sure to generate a new ID using:
   #   head -c4 /dev/urandom | od -A none -t x4
   # if this config is used as a reference for a new host!
