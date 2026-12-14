@@ -9,7 +9,6 @@ in
   nix.buildMachines = [{
     sshUser = "nixremotebuild";
     hostName = hauntAddr;
-    sshKey = "/root/.ssh/id_nixremotebuild";
     systems = ["x86_64-linux" "i686-linux"];
     maxJobs = 4;
     speedFactor = 12;
