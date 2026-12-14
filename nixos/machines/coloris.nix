@@ -11,8 +11,8 @@
     ../extras/desktop
     ../extras/audio/pulse.nix
     ../extras/devel.nix
-    ../extras/nix-builder.nix
     ../extras/skaia.nix
+    ../extras/haunt-client.nix
   ];
 
   # High-level configuration used by nixos/common/*.nix.

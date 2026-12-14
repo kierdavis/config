@@ -17,7 +17,7 @@
     };
     secret = {
       type = "git";
-      url = "git+ssh://git@git.personal.svc.kube.skaia.cloud/git-server/repos/config-secret";
+      url = "git+ssh://git@192.168.178.2/haunt/git/config-secret";
       ref = "main";
     };
   };

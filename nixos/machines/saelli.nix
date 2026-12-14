@@ -14,6 +14,7 @@
     ../extras/clickpad.nix
     ../extras/devel.nix
     ../extras/skaia.nix
+    ../extras/haunt-client.nix
   ];
 
   # High-level configuration used by nixos/common/*.nix.
