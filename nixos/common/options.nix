@@ -23,7 +23,13 @@ with lib;
     machine.cpu.hwp = mkOption {
       type = types.bool;
       default = true;
-      description = ''Whether the CPU offers hardware-controlled P-state management, aka Intel Speed Shift Technology. This is true on Skylake and newer processors.'';
+      description = ''Whether the Intel CPU offers hardware-controlled P-state management, aka Intel Speed Shift Technology. This is true on Skylake and newer processors.'';
+    };
+
+    machine.cpu.amd = mkOption {
+      type = types.bool;
+      default = false;
+      description = ''Whether the machine has an AMD CPU.'';
     };
 
     machine.gpu.intel = mkOption {
