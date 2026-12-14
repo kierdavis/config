@@ -5,7 +5,7 @@
     ../../common
     ../../extras/platform/efi.nix
     ../../extras/nix-builder.nix
-    ./git-server.nix
+    ./git.nix
   ];
 
   # High-level configuration used by nixos/common/*.nix.
