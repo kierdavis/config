@@ -6,6 +6,7 @@
     ../../extras/platform/efi.nix
     ../../extras/nix-builder.nix
     ./git.nix
+    ./nfs.nix
     ./transmission.nix
   ];
 

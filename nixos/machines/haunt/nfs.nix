@@ -1,0 +1,29 @@
+{ config, lib, pkgs, ... }:
+
+let
+  clients = [
+    # TODO: use tailscale
+    "192.168.178.4" # coloris
+    # TODO: remove once skaia decommed
+    "192.168.178.233" # serket
+    "192.168.178.235" # vantas
+    "192.168.178.236" # pyrope
+  ];
+
+  forEachClient = options: builtins.listToAttrs (builtins.map (client: { name = client; value = options; }) clients);
+
+in {
+  services.nfs.server = {
+    enable = true;
+    exports = {
+      # Top-level path (fsid=0):
+      "/haunt" = forEachClient ["ro" "fsid=0"];
+      # Mountpoints need to have their entries since NFS doesn't cross filesystem boundaries:
+      "/haunt/torrents/hdd" = forEachClient ["rw" "nohide"];
+      "/haunt/torrents/ssd" = forEachClient ["rw" "nohide"];
+      "/haunt/transmission-state" = forEachClient ["ro" "nohide"];
+    };
+  };
+
+  networking.firewall.allowedTCPPorts = [ 2049 ];
+}
