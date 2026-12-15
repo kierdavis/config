@@ -78,6 +78,7 @@
     jnettop
     lshw
     lsof
+    net-tools # netstat
     nmap
     pciutils  # lspci
     sysstat   # iostat
