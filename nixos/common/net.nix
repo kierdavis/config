@@ -5,6 +5,7 @@
   networking.domain = "skaia";
 
   networking.iproute2.enable = true;
+  networking.nftables.enable = true;
 
   # Firewall
   networking.firewall.enable = lib.mkDefault true;

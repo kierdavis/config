@@ -6,6 +6,7 @@
     ../../extras/platform/efi.nix
     ../../extras/nix-builder.nix
     ./git.nix
+    ./transmission.nix
   ];
 
   # High-level configuration used by nixos/common/*.nix.
