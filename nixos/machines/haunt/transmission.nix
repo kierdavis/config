@@ -3,6 +3,10 @@
 let
   port = 8001;
 
+  # When an NFS client operates as uid 70, its packets end up with skuid=70 too meaning they get caught in our filter.
+  # So also allow outbound packets from the NFS port.
+  nfsPort = 2049;
+
   routeTable = 11;
   uidStr = builtins.toString config.ids.uids.transmission;
 
@@ -33,10 +37,12 @@ in {
     after = ["network-pre.target"];
     script = ''
       ${pkgs.iproute2}/bin/ip rule add uidrange ${uidStr}-${uidStr} lookup ${builtins.toString routeTable}
+      ${pkgs.iproute2}/bin/ip rule add uidrange ${uidStr}-${uidStr} sport ${builtins.toString nfsPort} lookup main
       ${pkgs.iproute2}/bin/ip rule add uidrange ${uidStr}-${uidStr} sport ${builtins.toString port} lookup main
     '';
     preStop = ''
       ${pkgs.iproute2}/bin/ip rule del uidrange ${uidStr}-${uidStr} lookup ${builtins.toString routeTable}
+      ${pkgs.iproute2}/bin/ip rule del uidrange ${uidStr}-${uidStr} sport ${builtins.toString nfsPort} lookup main
       ${pkgs.iproute2}/bin/ip rule del uidrange ${uidStr}-${uidStr} sport ${builtins.toString port} lookup main
     '';
     serviceConfig = {
@@ -80,6 +86,7 @@ in {
         type filter hook output priority filter; policy accept;
         meta skuid ${uidStr} oifname "nordvpn" counter accept
         meta skuid ${uidStr} tcp sport ${builtins.toString port} counter accept
+        meta skuid ${uidStr} tcp sport ${builtins.toString nfsPort} counter accept
         meta skuid ${uidStr} meta nfproto ipv6 counter drop
         meta skuid ${uidStr} counter log prefix "DROP(transmission output): " drop
       }
