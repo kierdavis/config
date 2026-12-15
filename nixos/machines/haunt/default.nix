@@ -7,6 +7,7 @@
     ../../extras/nix-builder.nix
     ./git.nix
     ./nfs.nix
+    ./nordvpn.nix
     ./transmission.nix
   ];
 

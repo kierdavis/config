@@ -25,5 +25,6 @@ in {
     };
   };
 
+  # TODO: only allow authorised users
   networking.firewall.allowedTCPPorts = [ 2049 ];
 }
