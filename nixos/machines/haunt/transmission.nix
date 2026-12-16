@@ -23,8 +23,8 @@
     serviceConfig.BindPaths = ["/haunt/torrents"];
   };
 
-  fileSystems."/var/lib/transmission/.config/transmission-daemon" = {
-    device = "/haunt/transmission-state";
+  fileSystems."/haunt/torrents/meta" = {
+    device = "/var/lib/transmission/.config/transmission-daemon/torrents";
     fsType = "none";
     options = ["bind"];
   };

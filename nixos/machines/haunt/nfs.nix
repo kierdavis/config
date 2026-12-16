@@ -23,8 +23,8 @@ in {
       "/haunt/media/video-library" = forEachClient ["rw" "nohide"];
       "/haunt/photography-workspace" = forEachClient ["rw" "nohide"];
       "/haunt/torrents/hdd" = forEachClient ["ro" "nohide"];
+      "/haunt/torrents/meta" = forEachClient ["ro" "nohide"];
       "/haunt/torrents/ssd" = forEachClient ["ro" "nohide"];
-      "/haunt/transmission-state" = forEachClient ["ro" "nohide"];
     };
   };
 
