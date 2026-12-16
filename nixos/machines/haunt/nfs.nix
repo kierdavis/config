@@ -19,9 +19,15 @@ in {
       # Top-level path (fsid=0):
       "/haunt" = forEachClient ["ro" "fsid=0"];
       # Mountpoints need to have their entries since NFS doesn't cross filesystem boundaries:
+      "/haunt/accounts" = forEachClient ["rw" "nohide"];
+      "/haunt/documents" = forEachClient ["rw" "nohide"];
+      "/haunt/media/books" = forEachClient ["rw" "nohide"];
+      "/haunt/media/music" = forEachClient ["rw" "nohide"];
       "/haunt/media/video-data" = forEachClient ["rw" "nohide"];
       "/haunt/media/video-library" = forEachClient ["rw" "nohide"];
       "/haunt/photography-workspace" = forEachClient ["rw" "nohide"];
+      "/haunt/projects" = forEachClient ["rw" "nohide"];
+      "/haunt/tfstate" = forEachClient ["rw" "nohide"];
       "/haunt/torrents/hdd" = forEachClient ["ro" "nohide"];
       "/haunt/torrents/meta" = forEachClient ["ro" "nohide"];
       "/haunt/torrents/ssd" = forEachClient ["ro" "nohide"];

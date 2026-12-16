@@ -31,9 +31,15 @@
     "/" = zfs "haunt/root";
     "/nix" = zfs "haunt/nix";
     "/home" = zfs "haunt/home";
+    "/haunt/accounts" = zfs "haunt/accounts";
+    "/haunt/documents" = zfs "haunt/documents";
+    "/haunt/media/books" = zfs "haunt/media/books";
+    "/haunt/media/music" = zfs "haunt/media/music";
     "/haunt/media/video-data" = zfs "haunt/media/video-data";
     "/haunt/media/video-library" = zfs "haunt/media/video-library";
     "/haunt/photography-workspace" = zfs "haunt/photography-workspace";
+    "/haunt/projects" = zfs "haunt/projects";
+    "/haunt/tfstate" = zfs "haunt/tfstate";
     "/haunt/torrents/hdd" = zfs "haunthdd/torrents";
     "/haunt/torrents/ssd" = zfs "haunt/torrents";
     "/var/lib/git-server" = zfs "haunt/services/git";
