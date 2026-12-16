@@ -36,8 +36,10 @@
     "/haunt/photography-workspace" = zfs "haunt/photography-workspace";
     "/haunt/torrents/hdd" = zfs "haunthdd/torrents";
     "/haunt/torrents/ssd" = zfs "haunt/torrents";
-    "/var/lib/git-server" = zfs "haunt/git-server";
+    "/var/lib/git-server" = zfs "haunt/services/git";
+    "/var/lib/jellyfin" = zfs "haunt/services/jellyfin";
     "/var/lib/paperless" = zfs "haunt/services/paperless";
+    "/var/lib/transmission" = zfs "haunt/services/transmission";
     efi.device = "/dev/disk/by-uuid/B5B9-C357";
   };
 
