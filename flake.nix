@@ -17,7 +17,7 @@
     };
     secret = {
       type = "git";
-      url = "git+ssh://git@192.168.178.2/haunt/git/config-secret";
+      url = "git+ssh://git@192.168.178.2/var/lib/git-server/config-secret";
       ref = "main";
     };
   };

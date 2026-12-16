@@ -6,7 +6,7 @@
     createHome = false;
     description = "git";
     group = "git";
-    home = "/haunt/git";
+    home = "/var/lib/git-server";
     isNormalUser = true;
     name = "git";
     openssh.authorizedKeys.keys = [

@@ -30,13 +30,13 @@
     "/" = zfs "haunt/root";
     "/nix" = zfs "haunt/nix";
     "/home" = zfs "haunt/home";
-    "/haunt/git" = zfs "haunt/git";
     "/haunt/media/video-data" = zfs "haunt/media/video-data";
     "/haunt/media/video-library" = zfs "haunt/media/video-library";
     "/haunt/photography-workspace" = zfs "haunt/photography-workspace";
     "/haunt/torrents/hdd" = zfs "haunthdd/torrents";
     "/haunt/torrents/ssd" = zfs "haunt/torrents";
     "/haunt/transmission-state" = zfs "haunt/transmission-state";
+    "/var/lib/git-server" = zfs "haunt/git-server";
     efi.device = "/dev/disk/by-uuid/B5B9-C357";
   };
 
