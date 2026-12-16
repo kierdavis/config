@@ -6,6 +6,7 @@
     ../../extras/platform/efi.nix
     ../../extras/nix-builder.nix
     ./git.nix
+    ./jellyfin.nix
     ./nfs.nix
     ./nordvpn.nix
     ./transmission.nix
@@ -30,6 +31,8 @@
     "/nix" = zfs "haunt/nix";
     "/home" = zfs "haunt/home";
     "/haunt/git" = zfs "haunt/git";
+    "/haunt/media/video-data" = zfs "haunt/media/video-data";
+    "/haunt/media/video-library" = zfs "haunt/media/video-library";
     "/haunt/photography-workspace" = zfs "haunt/photography-workspace";
     "/haunt/torrents/hdd" = zfs "haunthdd/torrents";
     "/haunt/torrents/ssd" = zfs "haunt/torrents";
