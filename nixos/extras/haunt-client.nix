@@ -14,4 +14,10 @@ in
     speedFactor = 12;
     supportedFeatures = ["kvm"];
   }];
+
+  fileSystems."/haunt" = {
+    device = "${hauntAddr}:/";
+    fsType = "nfs";
+    options = ["nfsvers=4" "soft" "timeo=100"];
+  };
 }
