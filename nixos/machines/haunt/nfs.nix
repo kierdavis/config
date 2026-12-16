@@ -5,9 +5,9 @@ let
     # TODO: use tailscale
     "192.168.178.4" # coloris
     # TODO: remove once skaia decommed
-    "192.168.178.233" # serket
-    "192.168.178.235" # vantas
-    "192.168.178.236" # pyrope
+    #"192.168.178.233" # serket
+    #"192.168.178.235" # vantas
+    #"192.168.178.236" # pyrope
   ];
 
   forEachClient = options: builtins.listToAttrs (builtins.map (client: { name = client; value = options; }) clients);
