@@ -9,6 +9,7 @@
     ./jellyfin.nix
     ./nfs.nix
     ./nordvpn.nix
+    ./paperless.nix
     ./transmission.nix
   ];
 
@@ -36,6 +37,7 @@
     "/haunt/torrents/hdd" = zfs "haunthdd/torrents";
     "/haunt/torrents/ssd" = zfs "haunt/torrents";
     "/var/lib/git-server" = zfs "haunt/git-server";
+    "/var/lib/paperless" = zfs "haunt/services/paperless";
     efi.device = "/dev/disk/by-uuid/B5B9-C357";
   };
 
