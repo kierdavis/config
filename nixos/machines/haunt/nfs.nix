@@ -21,6 +21,7 @@ in {
       # Mountpoints need to have their entries since NFS doesn't cross filesystem boundaries:
       "/haunt/torrents/hdd" = forEachClient ["rw" "nohide"];
       "/haunt/torrents/ssd" = forEachClient ["rw" "nohide"];
+      "/haunt/photography-workspace" = forEachClient ["rw" "nohide"];
       "/haunt/transmission-state" = forEachClient ["ro" "nohide"];
     };
   };

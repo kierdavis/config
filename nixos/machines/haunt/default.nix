@@ -30,6 +30,7 @@
     "/nix" = zfs "haunt/nix";
     "/home" = zfs "haunt/home";
     "/haunt/git" = zfs "haunt/git";
+    "/haunt/photography-workspace" = zfs "haunt/photography-workspace";
     "/haunt/torrents/hdd" = zfs "haunthdd/torrents";
     "/haunt/torrents/ssd" = zfs "haunt/torrents";
     "/haunt/transmission-state" = zfs "haunt/transmission-state";
