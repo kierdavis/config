@@ -10,7 +10,7 @@ in
     sshUser = "nixremotebuild";
     hostName = hauntAddr;
     systems = ["x86_64-linux" "i686-linux"];
-    maxJobs = 4;
+    maxJobs = 1;
     speedFactor = 12;
     supportedFeatures = ["kvm"];
   }];
