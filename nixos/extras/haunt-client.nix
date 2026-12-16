@@ -14,4 +14,14 @@ in
     speedFactor = 12;
     supportedFeatures = ["kvm"];
   }];
+
+  fileSystems = lib.mapAttrs (path: options: {
+    device = "${hauntAddr}:${lib.removePrefix "/haunt" path}";
+    fsType = "nfs";
+    options = ["nfsvers=4" "soft" "timeo=100"] ++ options;
+  }) {
+    "/haunt/photography-workspace" = ["rw"];
+    "/haunt/torrents" = ["ro"];
+    "/haunt/transmission-state" = ["ro"];
+  };
 }
