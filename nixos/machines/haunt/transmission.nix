@@ -5,9 +5,10 @@
     enable = true;
     home = "/var/lib/transmission";
     settings = {
-      rpc-bind-address = "0.0.0.0";
+      rpc-bind-address = "127.0.0.1";
       rpc-port = 8001;
       rpc-whitelist-enabled = false;
+      rpc-host-whitelist-enabled = false;
       download-dir = "/haunt/torrents/ssd/default";
       incomplete-dir-enabled = false;
       speed-limit-down-enabled = true;
@@ -39,6 +40,10 @@
     ];
   };
 
-  # TODO: only allow authorised users
-  networking.firewall.allowedTCPPorts = [ config.services.transmission.settings.rpc-port ];
+  services.tailscale.serve = {
+    enable = true;
+    services.transmission.endpoints = {
+      "tcp:80" = "http://${config.services.transmission.settings.rpc-bind-address}:${builtins.toString config.services.transmission.settings.rpc-port}";
+    };
+  };
 }

@@ -4,8 +4,7 @@
   services.paperless = {
     enable = true;
     #configureTika = true;
-    # TODO: only allow authorised users
-    address = "0.0.0.0";
+    address = "127.0.0.1";
     port = 8003;
     settings = {
       PAPERLESS_AI_ENABLED = false;
@@ -18,6 +17,10 @@
     };
   };
 
-  # TODO: only allow authorised users
-  networking.firewall.allowedTCPPorts = [ config.services.paperless.port ];
+  services.tailscale.serve = {
+    enable = true;
+    services.paperless.endpoints = {
+      "tcp:80" = "http://${config.services.paperless.address}:${builtins.toString config.services.paperless.port}";
+    };
+  };
 }
