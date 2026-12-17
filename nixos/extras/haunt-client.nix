@@ -1,14 +1,16 @@
 { config, lib, pkgs, ... }:
 
 let
-  hauntAddr = "192.168.178.2"; # TODO: tailscale
+  # Uses tailscale DNS lookup
+  nixBuildServerAddr = "haunt";
+  nfsServerAddr = "haunt";
 in
 
 {
   nix.distributedBuilds = true;
   nix.buildMachines = [{
     sshUser = "nixremotebuild";
-    hostName = hauntAddr;
+    hostName = nixBuildServerAddr;
     systems = ["x86_64-linux" "i686-linux"];
     maxJobs = 1;
     speedFactor = 12;
@@ -16,7 +18,7 @@ in
   }];
 
   fileSystems."/haunt" = {
-    device = "${hauntAddr}:/";
+    device = "${nfsServerAddr}:/";
     fsType = "nfs";
     options = ["nfsvers=4" "soft" "timeo=100"];
   };
