@@ -4,6 +4,7 @@ let
   clients = [
     # TODO: use tailscale
     "192.168.178.4" # coloris
+    "192.168.178.129" # saelli (wlan)
     # TODO: remove once skaia decommed
     #"192.168.178.233" # serket
     #"192.168.178.235" # vantas
