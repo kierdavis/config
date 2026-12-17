@@ -3,18 +3,7 @@
 let
   hostname = config.machine.name;
 
-  blenderCuda = (pkgs.blender.override {
-    cudaSupport = true;
-  }).overrideAttrs ({ preBuild ? "", ... }: {
-    # NIX_BUILD_CORES >= 3 requires more than 8GB memory.
-    # TODO: compute min(num cores, GB memory / 3) at runtime rather than hardcoding a value.
-    preBuild = ''
-      export NIX_BUILD_CORES=2
-      ${preBuild}
-    '';
-    meta.timeout = 24*60*60;
-  });
-
+  blenderCuda = pkgs.blender.override { cudaSupport = true; };
   obs-studio-cuda = pkgs.obs-studio.override { cudaSupport = true; };
 
 in {

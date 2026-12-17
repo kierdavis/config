@@ -11,7 +11,6 @@
     ../extras/desktop
     ../extras/audio/pulse.nix
     ../extras/devel.nix
-    ../extras/skaia.nix
     ../extras/haunt-client.nix
   ];
 

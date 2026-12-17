@@ -13,7 +13,6 @@
     ../extras/low-power.nix
     ../extras/clickpad.nix
     ../extras/devel.nix
-    ../extras/skaia.nix
     ../extras/haunt-client.nix
   ];
 
