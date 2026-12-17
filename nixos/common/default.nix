@@ -11,6 +11,7 @@
     ./nix.nix
     ./options.nix
     ./services.nix
+    ./tailscale.nix
     ./users.nix
   ];
 }
