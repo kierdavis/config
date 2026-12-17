@@ -25,6 +25,11 @@ in
   fileSystems."/net/skaia/tfstate" = {
     device = "/haunt/tfstate";
     fsType = "none";
-    options = ["bind"];
+    options = [
+      "bind"
+      "x-systemd.after=remote-fs-pre.target"
+      "x-systemd.before=remote-fs.target"
+      "x-systemd.required-by=remote-fs.target"
+    ];
   };
 }
