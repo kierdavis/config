@@ -48,6 +48,13 @@
     "/var/lib/transmission" = zfs "haunt/services/transmission";
     efi.device = "/dev/disk/by-uuid/B5B9-C357";
   };
+  swapDevices = [
+    { device = "/dev/disk/by-id/ata-MTFDDAK2T0TBN-1AR1ZABHA_UGXWT01ZRCNAHP-part2"; }
+    { device = "/dev/disk/by-id/ata-Samsung_SSD_860_PRO_2TB_S42KNF0M201928K-part2"; }
+    { device = "/dev/disk/by-id/ata-SanDisk_SSD_PLUS_2000GB_2503574A0Y09-part2"; }
+    { device = "/dev/disk/by-id/ata-SanDisk_SSD_PLUS_2000GB_2503574A1215-part2"; }
+    { device = "/dev/disk/by-id/ata-SanDisk_SSD_PLUS_2000GB_2503574A1X04-part2"; }
+  ];
 
   # The NixOS release to be compatible with for stateful data such as databases.
   system.stateVersion = "26.11";
