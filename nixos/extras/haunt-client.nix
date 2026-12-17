@@ -20,4 +20,11 @@ in
     fsType = "nfs";
     options = ["nfsvers=4" "soft" "timeo=100"];
   };
+
+  # backwards compatiblity until skaia is retired
+  fileSystems."/net/skaia/tfstate" = {
+    device = "/haunt/tfstate";
+    fsType = "none";
+    options = ["bind"];
+  };
 }
