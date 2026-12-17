@@ -2,10 +2,12 @@
 
 let
   clients = [
-    # TODO: use tailscale
-    "192.168.178.4" # coloris
-    "192.168.178.129" # saelli (wlan)
-    # TODO: remove once skaia decommed
+    "100.102.117.90" # coloris
+    "100.64.237.118" # saelli
+    # If tailscale breaks:
+    #"192.168.178.4" # coloris
+    #"192.168.178.129" # saelli (wlan)
+    # If need to revive skaia:
     #"192.168.178.233" # serket
     #"192.168.178.235" # vantas
     #"192.168.178.236" # pyrope
@@ -35,6 +37,5 @@ in {
     };
   };
 
-  # TODO: only allow authorised users
   networking.firewall.allowedTCPPorts = [ 2049 ];
 }
