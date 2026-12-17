@@ -52,12 +52,12 @@
         "rev": "7767cbd1ffc0b9ea5977c99e552fdd5534122465",
         "revCount": 101,
         "type": "git",
-        "url": "ssh://git@192.168.178.2/var/lib/git-server/config-secret"
+        "url": "ssh://git@haunt/var/lib/git-server/config-secret"
       },
       "original": {
         "ref": "main",
         "type": "git",
-        "url": "ssh://git@192.168.178.2/var/lib/git-server/config-secret"
+        "url": "ssh://git@haunt/var/lib/git-server/config-secret"
       }
     }
   },
